@@ -79,6 +79,11 @@ const faqItems = [
       "We don't sell or share your information with third parties for marketing, and mobile opt-in data is never shared with third parties. We use service providers to run the hotline (such as phone and text delivery and hosting). See our Privacy Policy. We'll never publish your phone number.",
   },
   {
+    question: "How do call streaks work?",
+    answer:
+      "Your first call from a phone number starts a streak at 1. After that your streak is measured from your last counted call. A call at least 24 hours, but less than 48 hours, after it adds 1 and becomes your new last counted call. A call less than 24 hours after it is still recorded as a voicemail but does not change your streak. If 48 hours or more have passed, your next call restarts your streak at 1. Streaks are tracked by phone number, so they need a visible caller ID.",
+  },
+  {
     question: "Do I have to get a text?",
     answer:
       "No. When you call you'll be asked if you want one optional confirmation text. Press 1 to get it, or press 2 or wait to skip it. Either way you can leave your voicemail. Message and data rates may apply. Reply STOP to opt out or HELP for help. Texting the number does not start anything: JOWCM is voice-first.",

@@ -82,13 +82,11 @@ export default function PrivacyPage() {
         </p>
         <p>{NO_SHARING_STATEMENT}</p>
 
-        <h2 style={{ marginTop: 30 }}>Data Storage and Retention</h2>
+        <h2 style={{ marginTop: 30 }}>Data Storage</h2>
         <p>
-          Phone numbers, voicemails and consent records are stored on secured
-          systems. We keep text-consent records for as long as needed to
-          show that consent was given (currently at least four years).
-          Voicemails are kept for the project&apos;s archive unless you ask us
-          to remove yours.
+          Phone numbers, voicemails, call streaks and text-consent records are
+          stored so the service can run and so we can show when text consent
+          was given.
         </p>
 
         <h2 style={{ marginTop: 30 }}>User Control</h2>
@@ -98,9 +96,9 @@ export default function PrivacyPage() {
             <strong>STOP</strong>
           </li>
           <li>
-            You can ask us to delete your phone number or voicemail by emailing{" "}
+            You can request deletion of your data by emailing{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Voicemails
-            already broadcast cannot be un-heard.
+            already played on the stream cannot be un-heard.
           </li>
         </ul>
 

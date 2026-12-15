@@ -34,8 +34,18 @@ export const CONSENT_SCRIPT_TEXT =
   "To skip it, press 2 or just wait. " +
   "Either way, you can still leave your message after the tone.";
 
+// Exact streak rules, mirroring the hotline's algorithm (jowcm-be src/services/user-streak.ts).
+// Keep in sync with that file; do not paraphrase the thresholds.
+export const STREAK_RULES = [
+  "Your first call from a phone number starts a streak at 1.",
+  "After that, your streak is measured from your last counted call.",
+  "A call at least 24 hours, but less than 48 hours, after your last counted call adds 1 to your streak and becomes your new last counted call.",
+  "A call less than 24 hours after your last counted call is still recorded as a voicemail, but it does not change your streak.",
+  "If 48 hours or more have passed, your next call restarts your streak at 1.",
+];
+
 export const SAMPLE_CONFIRMATION =
-  "JOWCM: Voice #123 received. Streak: 2. Call within 24h to keep it alive. Msg&data rates may apply. Reply STOP to opt out, HELP for help.";
+  "JOWCM: Voice #123 received. Streak: 2. Msg&data rates may apply. Reply STOP to opt out, HELP for help.";
 
 // Carrier-required statement about mobile opt-in data.
 export const NO_SHARING_STATEMENT =

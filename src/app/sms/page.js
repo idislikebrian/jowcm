@@ -7,6 +7,7 @@ import {
   OPERATOR_NAME,
   PROGRAM_NAME,
   SAMPLE_CONFIRMATION,
+  STREAK_RULES,
   SUPPORT_EMAIL,
 } from "@/lib/site-config";
 
@@ -71,6 +72,19 @@ export default function SmsPage() {
         <blockquote style={{ margin: "8px 0", padding: "0 0 0 14px", borderLeft: "2px solid currentColor" }}>
           {SAMPLE_CONFIRMATION}
         </blockquote>
+
+        <h2 style={{ marginTop: 30 }}>How call streaks work</h2>
+        <p>
+          The streak in the text is your call streak. Streaks are tracked by
+          phone number for every caller, whether or not you opt in to texts,
+          and only when your number is visible (it is not if you block caller
+          ID). You only receive your streak by text if you opted in.
+        </p>
+        <ul>
+          {STREAK_RULES.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
 
         <h2 style={{ marginTop: 30 }}>Message frequency and cost</h2>
         <p>
