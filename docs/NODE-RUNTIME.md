@@ -9,9 +9,10 @@ This is independent of the compliance changes: any deployment of this project on
 ## What this repo now declares
 - `package.json` → `"engines": { "node": "24.x" }`, and `.node-version` → `24`.
 - Per Vercel's documentation, `engines.node` in `package.json` takes precedence over the project setting.
-  **This is unverified for a version Vercel has already discontinued**: the proof is the preview deployment of this branch building green.
-  If it still fails with the same message, the owner must change *Project Settings → Build and Deployment → Node.js Version*
-  (an account configuration change that this work deliberately did not make).
+  **Verified:** after this pin was pushed, the Vercel *preview* deployment for this branch built and passed (the `jowcm` check, which failed before),
+  with the project setting untouched. The project setting itself is still 20.x; the owner may want to update it too
+  (*Project Settings → Build and Deployment → Node.js Version*), an account configuration change this work deliberately did not make.
+  Other branches without the pin (including `main`) are presumably still affected.
 
 ## Why 24.x
 Active LTS, tested locally. Next 14.2.4 declares `node >=18.17.0`. Vercel also named 26.x; it was **not testable locally**
