@@ -1,4 +1,5 @@
 import "./globals.css";
+import { OPERATOR_IS_PLACEHOLDER } from "@/lib/site-config";
 import { FarcasterProvider } from '@/providers/FarcasterProvider';
 import {
   MINI_APP_DESCRIPTION,
@@ -36,6 +37,8 @@ export const metadata = {
     creator: "@__chamaquito",
     creatorId: "",
   },
+  // A build without a real operator name (preview only) must not be indexed.
+  ...(OPERATOR_IS_PLACEHOLDER ? { robots: { index: false, follow: false } } : {}),
   category: "art center",
   other: {
     "fc:miniapp": JSON.stringify({

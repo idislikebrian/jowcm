@@ -4,17 +4,48 @@
 // (jowcm-be: src/services/consent-script.ts, version voice-dtmf-v1) and the script
 // submitted to Twilio. Change all three together.
 
-const operatorFromEnv = process.env.NEXT_PUBLIC_OPERATOR_LEGAL_NAME?.trim();
+// ---- Operator identity -------------------------------------------------------------------
+// One name, used by every page, FAQ and footer. Twilio rejects campaigns whose website does not
+// name the registered business (error 30907), so a missing or placeholder-looking value must
+// never reach production. The legal name is an OWNER decision: this repo does not invent one.
+//
+//   production build (NODE_ENV=production and not a Vercel preview)  -> missing/invalid FAILS THE BUILD
+//   Vercel preview / development                                      -> visible placeholder + noindex
+export const OPERATOR_PLACEHOLDER = "[OPERATOR LEGAL NAME NOT SET]";
 
-// Twilio rejects campaigns whose website does not name the registered business
-// (error 30907). Never ship production without it.
-if (!operatorFromEnv && process.env.VERCEL_ENV === "production") {
-  throw new Error(
-    "NEXT_PUBLIC_OPERATOR_LEGAL_NAME must be set for production builds: it is the business name registered with Twilio."
-  );
+const PLACEHOLDER_PATTERN = /[<>\[\]{}]|\b(not set|placeholder|todo|tbd|changeme|your (company|name))\b/i;
+
+/** Returns null if `raw` is an acceptable legal name, else a human-readable reason. */
+export function operatorNameProblem(raw) {
+  const v = typeof raw === "string" ? raw.trim() : "";
+  if (!v) return "is not set";
+  if (v.length < 2 || v.length > 120) return "must be between 2 and 120 characters";
+  if (PLACEHOLDER_PATTERN.test(v)) return "looks like a placeholder";
+  return null;
 }
 
-export const OPERATOR_NAME = operatorFromEnv || "[OPERATOR LEGAL NAME NOT SET]";
+/**
+ * Pure resolver (exported for tests). `env` is process.env-shaped.
+ * @returns {{ name: string, isPlaceholder: boolean }}
+ */
+export function resolveOperator(env) {
+  const raw = env.NEXT_PUBLIC_OPERATOR_LEGAL_NAME;
+  const problem = operatorNameProblem(raw);
+  if (!problem) return { name: raw.trim(), isPlaceholder: false };
+
+  const strict = env.NODE_ENV === "production" && env.VERCEL_ENV !== "preview";
+  if (strict) {
+    throw new Error(
+      `NEXT_PUBLIC_OPERATOR_LEGAL_NAME ${problem}. It must be the business name registered with Twilio; ` +
+        "production builds refuse to continue without it. (Vercel preview builds show a placeholder instead.)"
+    );
+  }
+  return { name: OPERATOR_PLACEHOLDER, isPlaceholder: true };
+}
+
+const operator = resolveOperator(process.env);
+export const OPERATOR_NAME = operator.name;
+export const OPERATOR_IS_PLACEHOLDER = operator.isPlaceholder;
 export const PROGRAM_NAME = "Journaling Outdoors Would Cure Me (JOWCM)";
 export const HOTLINE_DISPLAY = "(601) 688-7433";
 export const HOTLINE_TEL = "+16016887433";

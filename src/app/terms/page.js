@@ -75,6 +75,11 @@ export default function TermsPage() {
             at any time.
           </li>
           <li>
+            <strong>Resume after STOP:</strong> reply <strong>START</strong> to
+            lift the block on your number. START does not sign you up by
+            itself: a text is only sent for a call where you press 1.
+          </li>
+          <li>
             <strong>Help:</strong> reply <strong>HELP</strong>, or email{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
           </li>

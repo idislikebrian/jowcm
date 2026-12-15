@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import styles from "@/components/FAQ.module.css";
-
+import { OPERATOR_NAME } from "@/lib/site-config";
 export default function Faq() {
   useEffect(() => {
     const coll = document.getElementsByClassName(styles.collapsible);
@@ -71,7 +71,7 @@ const faqItems = [
   {
     question: "Do you assume ownership of the stories?",
     answer:
-      "Journaling Outdoors Would Cure Me and me, Brian Felix do not assume ownership in any way of the stories told in these recordings.",
+      `Journaling Outdoors Would Cure Me and ${OPERATOR_NAME} do not assume ownership in any way of the stories told in these recordings.`,
   },
   {
     question: "Will any information be shared with third parties?",

@@ -99,6 +99,13 @@ export default function SmsPage() {
           <strong>HELP</strong> for help, or email{" "}
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
+        <p>
+          Reply <strong>START</strong> if you texted STOP and change your mind:
+          it lifts the block we keep for your number. START does not sign you
+          up for anything by itself. A confirmation text is only sent for a
+          call where you press 1, so after START, call again and press 1 to
+          receive a text.
+        </p>
 
         <h2 style={{ marginTop: 30 }}>Your information</h2>
         <p>{NO_SHARING_STATEMENT}</p>
