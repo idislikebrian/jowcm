@@ -1,9 +1,10 @@
+import { OPERATOR_NAME } from "@/lib/site-config";
 import React from "react";
 
 const Footer = () => {
   return (
     <div>
-      <p>Handmade by Brian Felix.</p>
+      <p>Operated by {OPERATOR_NAME}.</p>
       <p>
         "<a href="https://skfb.ly/p7VoG">PSX-Style Walkie-Talkie</a>" by PSX
         Game Assets is licensed under{" "}

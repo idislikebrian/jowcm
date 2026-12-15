@@ -41,8 +41,13 @@ export default function Info() {
             doing so.
           </p>
           <p className={styles.fine}>
-            * For now, the recordings max out at around 2m 40s — If you have a
-            long story you will have to leave two messages.
+            * Recordings max out at 60 seconds — if you have a long story, call
+            back and leave another message.
+          </p>
+          <p className={styles.fine}>
+            * Voicemails may be played publicly on the live radio stream. When
+            you call you can optionally press 1 to get one confirmation text;
+            it is never required. <a href="/sms">How texting works</a>.
           </p>
         </div>
       </div>

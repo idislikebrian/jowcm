@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import styles from "@/components/FAQ.module.css";
-
+import { OPERATOR_NAME } from "@/lib/site-config";
 export default function Faq() {
   useEffect(() => {
     const coll = document.getElementsByClassName(styles.collapsible);
@@ -51,11 +51,12 @@ const faqItems = [
   {
     question: "How long can the voicemail be?",
     answer:
-      "As of now the messages max out at around 2 min and 40 secs. If you run out of time, please call to leave part II. I encourage you.",
+      "Messages max out at 60 seconds (press # when you're done). If you run out of time, please call back to leave part II. I encourage you.",
   },
   {
     question: "Will my number be shared or displayed?",
-    answer: "Absolutely not. Phone numbers will never be shared.",
+    answer:
+      "Your phone number is never published or played on the stream. Your voice and anything you say in the voicemail may be played publicly, so only share what you're comfortable with anyone hearing.",
   },
   {
     question: "Can I call more than once?",
@@ -65,17 +66,27 @@ const faqItems = [
   {
     question: "How will these voicemails be used?",
     answer:
-      "Your messages will be played during the livestream and that's it. The recordings are exclusively for the sake and usage of this project (Journaling Outdoors Would Cure Me) and will not be used in any other way.",
+      "Your messages may be played publicly on the live radio stream. The recordings are for this project (Journaling Outdoors Would Cure Me) and will not be used in any other way.",
   },
   {
     question: "Do you assume ownership of the stories?",
     answer:
-      "Journaling Outdoors Would Cure Me and me, Brian Felix do not assume ownership in any way of the stories told in these recordings.",
+      `Journaling Outdoors Would Cure Me and ${OPERATOR_NAME} do not assume ownership in any way of the stories told in these recordings.`,
   },
   {
     question: "Will any information be shared with third parties?",
     answer:
-      "No information is shared with third parties (we'll never publish your phone number, feel free to use *67 if you'd like).",
+      "We don't sell or share your information with third parties for marketing, and mobile opt-in data is never shared with third parties. We use service providers to run the hotline (such as phone and text delivery and hosting). See our Privacy Policy. We'll never publish your phone number.",
+  },
+  {
+    question: "How do call streaks work?",
+    answer:
+      "Your first call from a phone number starts a streak at 1. After that your streak is measured from your last counted call. A call at least 24 hours, but less than 48 hours, after it adds 1 and becomes your new last counted call. A call less than 24 hours after it is still recorded as a voicemail but does not change your streak. If 48 hours or more have passed, your next call restarts your streak at 1. Streaks are tracked by phone number, so they need a visible caller ID.",
+  },
+  {
+    question: "Do I have to get a text?",
+    answer:
+      "No. When you call you'll be asked if you want one optional confirmation text. Press 1 to get it, or press 2 or wait to skip it. Either way you can leave your voicemail. Message and data rates may apply. Reply STOP to opt out or HELP for help. Texting the number does not start anything: JOWCM is voice-first.",
   },
   {
     question: "What if I make a mistake while recording?",
