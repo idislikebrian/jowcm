@@ -26,6 +26,7 @@ export default function SmsPage() {
         style={{ maxWidth: 640, margin: "0 auto", padding: "120px 20px 40px" }}
       >
         <h1>Optional text confirmations — JOWCM</h1>
+        <p style={{ marginTop: 10 }}>Operated by {OPERATOR_NAME}.</p>
 
         <p style={{ marginTop: 20 }}>{SMS_INTERIM_AVAILABILITY}</p>
         <p>Existing STOP/START consent records remain preserved; no new confirmation text is requested or sent during this interim release.</p>
@@ -62,11 +63,10 @@ export default function SmsPage() {
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
         <p>
-          Reply <strong>START</strong> if you texted STOP and change your mind:
-          it lifts the block we keep for your number. START does not sign you
-          up for anything by itself. A confirmation text is only sent for a
-          call where you press 1, so after START, call again and press 1 to
-          receive a text.
+          Reply <strong>START</strong> after STOP to resume handling for prior
+          consent records; START does not create consent or sign anyone up. If
+          confirmations are enabled in a future release, the system is limited
+          to one confirmation text per opted-in call.
         </p>
 
         <h2 style={{ marginTop: 30 }}>Your information</h2>

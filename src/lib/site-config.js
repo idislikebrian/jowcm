@@ -53,12 +53,12 @@ export const SUPPORT_EMAIL = "hello@brian-felix.com";
 export const MAX_RECORDING_SECONDS = 60;
 
 // Fixed dates. Update these only when the policy text itself changes.
-export const POLICY_EFFECTIVE_DATE = "Pending owner confirmation";
+export const POLICY_EFFECTIVE_DATE = "December 15, 2026";
 export const SMS_INTERIM_AVAILABILITY =
   "Text confirmations are not available during this interim release. Voicemail remains fully available; no text is requested or sent.";
 export const STREAMING_SCHEDULE = "Streaming schedule will be announced.";
 export const SERVICE_PROVIDER_STATEMENT =
-  "We use Twilio for telephone and text delivery, Vercel for website hosting, PostgreSQL for data storage, and AzuraCast for radio streaming. These providers process data only as needed to operate the service.";
+  "Twilio and Vercel are third-party service providers: Twilio handles telephone and text delivery, and Vercel hosts the website. PostgreSQL and AzuraCast are self-hosted software components operated by JOWCM, not third-party vendors. They process or store data only as needed to operate the service.";
 
 export const CONSENT_SCRIPT_TEXT =
   "Thanks for calling Journaling Outdoors Would Cure Me. " +

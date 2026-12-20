@@ -65,8 +65,9 @@ export default function PrivacyPage() {
           <li>To receive and play voicemails on the stream</li>
           <li>To number voicemails and track call streaks</li>
           <li>
-            To send one confirmation text per call, only if you opted in on
-            that call
+            Text confirmations are currently unavailable during this interim
+            release; when explicitly enabled in a future release, one
+            confirmation text may be sent per opted-in call
           </li>
           <li>To keep records of text consent and comply with legal and carrier requirements</li>
           <li>To operate and troubleshoot the service</li>

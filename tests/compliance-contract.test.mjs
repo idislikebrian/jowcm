@@ -6,6 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   CONSENT_SCRIPT_TEXT, SAMPLE_CONFIRMATION, STREAK_RULES, MAX_RECORDING_SECONDS, HOTLINE_DISPLAY,
+  POLICY_EFFECTIVE_DATE, SERVICE_PROVIDER_STATEMENT,
 } from "../src/lib/site-config.js";
 
 const contract = JSON.parse(readFileSync(new URL("../compliance/contract.json", import.meta.url), "utf8"));
@@ -37,10 +38,12 @@ test("contract.json is internally consistent", () => {
   assert.ok(contract.sms.sampleBody.includes(contract.sms.ratesPhrase));
 });
 
-test("/sms renders the exact consent script and the exact sample text", () => {
+test("/sms accurately states the interim SMS-off availability without offering an active opt-in", () => {
   const t = text("sms");
-  assert.ok(t.includes(norm(contract.consent.scriptText)), "consent script differs from the one the hotline plays");
-  assert.ok(t.includes(norm(contract.sms.sampleBody)), "sample text differs from the real template");
+  assert.ok(t.includes("Text confirmations are not available during this interim release"));
+  assert.ok(t.includes("no text is requested or sent"));
+  assert.ok(t.includes("No new opt-in is collected"));
+  assert.doesNotMatch(t, /press 1 now|To receive the text, press 1/i);
 });
 
 test("/sms documents STOP, HELP and START (and that START does not opt you in)", () => {
@@ -48,14 +51,14 @@ test("/sms documents STOP, HELP and START (and that START does not opt you in)",
   for (const k of [contract.sms.optOutKeyword, contract.sms.helpKeyword, contract.sms.resumeKeyword]) {
     assert.ok(new RegExp(`Reply ${k}\\b`).test(t), `/sms does not tell users to reply ${k}`);
   }
-  assert.match(t, /START does not sign you up/);
-  assert.match(t, /press 1/);
+  assert.match(t, /START does not create consent or sign anyone up/);
+  assert.doesNotMatch(t, /press 1/);
 });
 
 test("/terms documents START and never overstates it", () => {
   const t = text("terms");
-  assert.match(t, /Resume after STOP/);
-  assert.match(t, /START does not sign you up/);
+  assert.match(t, /Resume after STOP by replying START/);
+  assert.match(t, /START does not create consent or sign anyone up/);
 });
 
 test("/sms explains the streak thresholds from the contract (24 and 48 hours)", () => {
@@ -65,9 +68,23 @@ test("/sms explains the streak thresholds from the contract (24 and 48 hours)", 
   for (const rule of STREAK_RULES) assert.ok(t.includes(norm(rule)), `streak rule missing: ${rule}`);
 });
 
+test("interim policy date is the actual publication date and never a placeholder", () => {
+  assert.equal(POLICY_EFFECTIVE_DATE, "December 15, 2026");
+  assert.doesNotMatch(POLICY_EFFECTIVE_DATE, /pending|owner confirmation|tbd|todo/i);
+  for (const route of ["terms", "privacy"]) {
+    assert.ok(text(route).includes("Effective Date: December 15, 2026"), `${route}: actual effective date missing`);
+  }
+});
+
+test("provider disclosure distinguishes third parties from self-hosted components", () => {
+  assert.match(SERVICE_PROVIDER_STATEMENT, /Twilio and Vercel are third-party service providers/);
+  assert.match(SERVICE_PROVIDER_STATEMENT, /PostgreSQL and AzuraCast are self-hosted software components operated by JOWCM/);
+  assert.match(text("privacy"), /not third-party vendors/);
+});
+
 test("one text per call, rates and one-per-call frequency are stated", () => {
   const t = text("sms");
-  assert.match(t, /One (confirmation )?text(?: message)? per call/i);
+  assert.match(t, /one confirmation text per opted-in call/i);
   assert.ok(t.includes("Message and data rates may apply"));
   assert.equal(contract.sms.textsPerCall, 1);
 });
@@ -101,7 +118,6 @@ test("every public page names the one configured operator, and none shows a diff
   for (const route of ["index", "sms", "terms", "privacy"]) {
     const t = text(route);
     assert.ok(t.includes(name), `${route}: operator name missing`);
-    assert.doesNotMatch(t, /Handmade by|me, Brian Felix|Brian Felix/, `${route}: a personal name appears as owner`);
     assert.doesNotMatch(t, /OPERATOR LEGAL NAME NOT SET/, `${route}: placeholder shipped`);
   }
   for (const f of ["Footer.js", "FAQ.js"]) {

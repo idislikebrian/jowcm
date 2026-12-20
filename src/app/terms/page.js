@@ -52,7 +52,7 @@ export default function TermsPage() {
 
         <h2 style={{ marginTop: 30 }}>Text confirmations are temporarily unavailable</h2>
         <p>{SMS_INTERIM_AVAILABILITY}</p>
-        <p>STOP and START handling remains available for existing consent records. No new SMS opt-in is offered while confirmations are disabled.</p>
+        <p>STOP and START handling remains available for existing consent records. Resume after STOP by replying START; START does not create consent or sign anyone up. No new SMS opt-in is offered while confirmations are disabled.</p>
 
         <h2 style={{ marginTop: 30 }}>Mobile information</h2>
         <p>{NO_SHARING_STATEMENT}</p>
