@@ -86,7 +86,7 @@ const faqItems = [
   {
     question: "Do I have to get a text?",
     answer:
-      "No. When you call you'll be asked if you want one optional confirmation text. Press 1 to get it, or press 2 or wait to skip it. Either way you can leave your voicemail. Message and data rates may apply. Reply STOP to opt out or HELP for help. Texting the number does not start anything: JOWCM is voice-first.",
+      "Text confirmations are not available during this interim release. Voicemail remains fully available, and no text is requested or sent. STOP/START handling remains preserved for existing consent records.",
   },
   {
     question: "What if I make a mistake while recording?",

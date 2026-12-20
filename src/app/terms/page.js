@@ -6,6 +6,7 @@ import {
   OPERATOR_NAME,
   POLICY_EFFECTIVE_DATE,
   PROGRAM_NAME,
+  SMS_INTERIM_AVAILABILITY,
   SUPPORT_EMAIL,
 } from "@/lib/site-config";
 
@@ -49,45 +50,9 @@ export default function TermsPage() {
           publish your phone number. You keep ownership of what you record.
         </p>
 
-        <h2 style={{ marginTop: 30 }}>Optional text confirmations</h2>
-        <p>
-          When you call, an automated message asks if you would like one
-          optional confirmation text. If you press 1, we send one text for
-          that call. If you press 2 or do nothing, we send no text, and you
-          can still leave your voicemail. Consent to receive texts is not a
-          condition of using the hotline. How to opt in, and the exact words
-          callers hear, are on our <a href="/sms">text confirmations page</a>.
-        </p>
-        <ul>
-          <li>
-            <strong>Messages:</strong> a confirmation with your voice number
-            and call streak.
-          </li>
-          <li>
-            <strong>Frequency:</strong> one message per call you opt in to.
-          </li>
-          <li>
-            <strong>Cost:</strong> message and data rates may apply depending
-            on your mobile plan.
-          </li>
-          <li>
-            <strong>Opt out:</strong> reply <strong>STOP</strong> to any text
-            at any time.
-          </li>
-          <li>
-            <strong>Resume after STOP:</strong> reply <strong>START</strong> to
-            lift the block on your number. START does not sign you up by
-            itself: a text is only sent for a call where you press 1.
-          </li>
-          <li>
-            <strong>Help:</strong> reply <strong>HELP</strong>, or email{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
-          </li>
-          <li>
-            Available to U.S. phone numbers. Carriers are not liable for
-            delayed or undelivered messages.
-          </li>
-        </ul>
+        <h2 style={{ marginTop: 30 }}>Text confirmations are temporarily unavailable</h2>
+        <p>{SMS_INTERIM_AVAILABILITY}</p>
+        <p>STOP and START handling remains available for existing consent records. No new SMS opt-in is offered while confirmations are disabled.</p>
 
         <h2 style={{ marginTop: 30 }}>Mobile information</h2>
         <p>{NO_SHARING_STATEMENT}</p>

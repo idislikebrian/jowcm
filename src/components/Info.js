@@ -1,6 +1,7 @@
 import styles from "../app/page.module.css";
 import Image from "next/image";
 import Call from "./Call";
+import { SMS_INTERIM_AVAILABILITY, STREAMING_SCHEDULE } from "@/lib/site-config";
 
 export default function Info() {
   return (
@@ -13,7 +14,7 @@ export default function Info() {
           </div>
         </div>
         <div className={styles.schedule}>
-          <p>Streaming every Tuesday 11:00 to 14:00 Eastern</p>
+          <p>{STREAMING_SCHEDULE}</p>
         </div>
         <div className={styles.tutorial}>
           <div>
@@ -44,11 +45,7 @@ export default function Info() {
             * Recordings max out at 60 seconds — if you have a long story, call
             back and leave another message.
           </p>
-          <p className={styles.fine}>
-            * Voicemails may be played publicly on the live radio stream. When
-            you call you can optionally press 1 to get one confirmation text;
-            it is never required. <a href="/sms">How texting works</a>.
-          </p>
+          <p className={styles.fine}>{SMS_INTERIM_AVAILABILITY}</p>
         </div>
       </div>
     </main>

@@ -10,7 +10,7 @@ import Voice from "@/components/Voice";
 import PromptButton from "@/components/PromptButton";
 import { MiniDialSplash } from "@/components/MiniDialSplash";
 import { getCurrentPrompt } from "@/utils/prompts";
-import { HOTLINE_DISPLAY, HOTLINE_TEL, OPERATOR_NAME } from "@/lib/site-config";
+import { HOTLINE_DISPLAY, HOTLINE_TEL, OPERATOR_NAME, SMS_INTERIM_AVAILABILITY } from "@/lib/site-config";
 
 export default function HomePageClient() {
   return (
@@ -45,10 +45,7 @@ export default function HomePageClient() {
             </p>
 
             <p style={{ fontSize: 12, marginTop: 8, opacity: 0.7 }}>
-              JOWCM is a voicemail hotline and live radio stream. Voicemails
-              may be played publicly on the stream. After you call you can
-              optionally choose a confirmation text (
-              <a href="/sms">how it works</a>). Operated by {OPERATOR_NAME}.{" "}
+              JOWCM is a voicemail hotline and live radio stream.              Voicemails may be played publicly on the stream. {SMS_INTERIM_AVAILABILITY} Operated by {OPERATOR_NAME}.{" "}
               <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
             </p>
           </div>

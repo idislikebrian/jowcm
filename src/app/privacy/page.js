@@ -4,6 +4,8 @@ import {
   OPERATOR_NAME,
   POLICY_EFFECTIVE_DATE,
   PROGRAM_NAME,
+  SERVICE_PROVIDER_STATEMENT,
+  SMS_INTERIM_AVAILABILITY,
   SUPPORT_EMAIL,
 } from "@/lib/site-config";
 
@@ -75,12 +77,8 @@ export default function PrivacyPage() {
         </p>
 
         <h2 style={{ marginTop: 30 }}>Data Sharing</h2>
-        <p>
-          We do not sell your personal information. We use service providers
-          to run the hotline, such as telephone and text-message delivery,
-          hosting, and radio streaming. They process data on our behalf.
-        </p>
-        <p>{NO_SHARING_STATEMENT}</p>
+        <p>{SMS_INTERIM_AVAILABILITY}</p>
+        <p>{SERVICE_PROVIDER_STATEMENT}</p>
 
         <h2 style={{ marginTop: 30 }}>Data Storage</h2>
         <p>
