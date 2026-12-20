@@ -52,8 +52,42 @@ export const HOTLINE_TEL = "+16016887433";
 export const SUPPORT_EMAIL = "hello@brian-felix.com";
 export const MAX_RECORDING_SECONDS = 60;
 
-// Fixed dates. Update these only when the policy text itself changes.
-export const POLICY_EFFECTIVE_DATE = "December 15, 2026";
+// Release-date configuration is deliberately environment-controlled. A preview is a draft and
+// must never present its configured/planned date as an effective public-policy date. Production
+// refuses to build until the owner supplies the date on which the revised policies are actually
+// made public.
+export const POLICY_DRAFT_NOTICE =
+  "Draft policy — not effective. The effective date will be set when this revision is publicly released.";
+
+const POLICY_DATE_PATTERN = /^[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}$/;
+
+export function policyReleaseDateProblem(raw) {
+  const value = typeof raw === "string" ? raw.trim() : "";
+  if (!value) return "is not set";
+  if (/pending|placeholder|todo|tbd|not set|unknown|unreleased/i.test(value)) return "looks like a placeholder";
+  if (!POLICY_DATE_PATTERN.test(value) || Number.isNaN(Date.parse(value))) return "must be a real date formatted like December 20, 2026";
+  return null;
+}
+
+export function resolvePolicyRelease(env) {
+  const strict = env.NODE_ENV === "production" && env.VERCEL_ENV !== "preview";
+  const problem = policyReleaseDateProblem(env.NEXT_PUBLIC_POLICY_EFFECTIVE_DATE);
+  if (strict && problem) {
+    throw new Error(
+      `NEXT_PUBLIC_POLICY_EFFECTIVE_DATE ${problem}. It must be the date the revised policies become public; ` +
+        "production builds refuse to continue without it."
+    );
+  }
+  if (!strict) return { date: null, isDraft: true, notice: POLICY_DRAFT_NOTICE };
+  const date = env.NEXT_PUBLIC_POLICY_EFFECTIVE_DATE.trim();
+  return { date, isDraft: false, notice: `Effective Date: ${date}` };
+}
+
+const policyRelease = resolvePolicyRelease(process.env);
+export const POLICY_EFFECTIVE_DATE = policyRelease.date;
+export const POLICY_IS_DRAFT = policyRelease.isDraft;
+export const POLICY_DATE_NOTICE = policyRelease.notice;
+
 export const SMS_INTERIM_AVAILABILITY =
   "Text confirmations are not available during this interim release. Voicemail remains fully available; no text is requested or sent.";
 export const STREAMING_SCHEDULE = "Streaming schedule will be announced.";

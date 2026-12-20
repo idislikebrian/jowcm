@@ -2,7 +2,7 @@ import styles from "../page.module.css";
 import {
   NO_SHARING_STATEMENT,
   OPERATOR_NAME,
-  POLICY_EFFECTIVE_DATE,
+  POLICY_DATE_NOTICE,
   PROGRAM_NAME,
   SERVICE_PROVIDER_STATEMENT,
   SMS_INTERIM_AVAILABILITY,
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         <h1>Privacy Policy — {PROGRAM_NAME}</h1>
 
         <p style={{ marginTop: 10 }}>
-          <strong>Effective Date:</strong> {POLICY_EFFECTIVE_DATE}
+          <strong>{POLICY_DATE_NOTICE}</strong>
         </p>
 
         <p style={{ marginTop: 20 }}>

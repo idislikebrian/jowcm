@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { resolveOperator, operatorNameProblem, OPERATOR_PLACEHOLDER } from "../src/lib/site-config.js";
+import {
+  resolveOperator,
+  operatorNameProblem,
+  OPERATOR_PLACEHOLDER,
+  resolvePolicyRelease,
+  POLICY_DRAFT_NOTICE,
+} from "../src/lib/site-config.js";
 
 const prod = { NODE_ENV: "production" };
 const preview = { NODE_ENV: "production", VERCEL_ENV: "preview" };
@@ -44,4 +50,31 @@ test("operatorNameProblem gives reasons", () => {
   assert.equal(operatorNameProblem("Fixture Operator LLC"), null);
   assert.match(operatorNameProblem(undefined), /not set/);
   assert.match(operatorNameProblem("[x]"), /placeholder/);
+});
+
+test("production requires an explicit, non-placeholder policy release date", () => {
+  assert.deepEqual(
+    resolvePolicyRelease({ ...prod, NEXT_PUBLIC_POLICY_EFFECTIVE_DATE: "December 20, 2026" }),
+    { date: "December 20, 2026", isDraft: false, notice: "Effective Date: December 20, 2026" }
+  );
+  for (const value of [undefined, "", "TBD", "pending publication", "[POLICY EFFECTIVE DATE NOT SET]"]) {
+    assert.throws(
+      () => resolvePolicyRelease({ ...prod, NEXT_PUBLIC_POLICY_EFFECTIVE_DATE: value }),
+      /NEXT_PUBLIC_POLICY_EFFECTIVE_DATE/
+    );
+  }
+});
+
+test("preview always identifies policies as unpublished drafts, even if a date is supplied", () => {
+  const result = resolvePolicyRelease({
+    ...preview,
+    NEXT_PUBLIC_POLICY_EFFECTIVE_DATE: "December 15, 2026",
+  });
+  assert.deepEqual(result, { date: null, isDraft: true, notice: POLICY_DRAFT_NOTICE });
+  assert.match(result.notice, /draft/i);
+  assert.match(result.notice, /not effective/i);
+});
+
+test("development without a release date remains an explicit draft", () => {
+  assert.deepEqual(resolvePolicyRelease(dev), { date: null, isDraft: true, notice: POLICY_DRAFT_NOTICE });
 });

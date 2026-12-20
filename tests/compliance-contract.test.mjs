@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   CONSENT_SCRIPT_TEXT, SAMPLE_CONFIRMATION, STREAK_RULES, MAX_RECORDING_SECONDS, HOTLINE_DISPLAY,
-  POLICY_EFFECTIVE_DATE, SERVICE_PROVIDER_STATEMENT,
+  POLICY_DATE_NOTICE, POLICY_IS_DRAFT, SERVICE_PROVIDER_STATEMENT,
 } from "../src/lib/site-config.js";
 
 const contract = JSON.parse(readFileSync(new URL("../compliance/contract.json", import.meta.url), "utf8"));
@@ -68,11 +68,13 @@ test("/sms explains the streak thresholds from the contract (24 and 48 hours)", 
   for (const rule of STREAK_RULES) assert.ok(t.includes(norm(rule)), `streak rule missing: ${rule}`);
 });
 
-test("interim policy date is the actual publication date and never a placeholder", () => {
-  assert.equal(POLICY_EFFECTIVE_DATE, "December 15, 2026");
-  assert.doesNotMatch(POLICY_EFFECTIVE_DATE, /pending|owner confirmation|tbd|todo/i);
+test("preview policy pages identify unpublished drafts and never claim an effective date", () => {
+  assert.equal(POLICY_IS_DRAFT, true);
+  assert.equal(POLICY_DATE_NOTICE, "Draft policy — not effective. The effective date will be set when this revision is publicly released.");
   for (const route of ["terms", "privacy"]) {
-    assert.ok(text(route).includes("Effective Date: December 15, 2026"), `${route}: actual effective date missing`);
+    const t = text(route);
+    assert.ok(t.includes(POLICY_DATE_NOTICE), `${route}: draft policy notice missing`);
+    assert.doesNotMatch(t, /Effective Date:\s*(December|January|February|March|April|May|June|July|August|September|October|November)/);
   }
 });
 

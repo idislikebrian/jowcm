@@ -4,7 +4,7 @@ import {
   MAX_RECORDING_SECONDS,
   NO_SHARING_STATEMENT,
   OPERATOR_NAME,
-  POLICY_EFFECTIVE_DATE,
+  POLICY_DATE_NOTICE,
   PROGRAM_NAME,
   SMS_INTERIM_AVAILABILITY,
   SUPPORT_EMAIL,
@@ -24,7 +24,7 @@ export default function TermsPage() {
         <h1>Terms & Conditions — JOWCM</h1>
 
         <p style={{ marginTop: 10 }}>
-          <strong>Effective Date:</strong> {POLICY_EFFECTIVE_DATE}
+          <strong>{POLICY_DATE_NOTICE}</strong>
         </p>
 
         <p style={{ marginTop: 20 }}>
