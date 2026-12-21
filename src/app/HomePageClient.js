@@ -10,12 +10,21 @@ import Voice from "@/components/Voice";
 import PromptButton from "@/components/PromptButton";
 import { DialSplash } from "@/components/DialSplash";
 import { getCurrentPrompt } from "@/utils/prompts";
-import { HOTLINE_DISPLAY, HOTLINE_TEL, OPERATOR_NAME, SMS_INTERIM_AVAILABILITY } from "@/lib/site-config";
 
-export default function HomePageClient() {
+export default function HomePageClient({
+  operatorName,
+  policyDateNotice,
+  hotlineDisplay,
+  hotlineTel,
+  smsInterimAvailability,
+}) {
   return (
     <DialSplash>
-      <div className={styles.main}>
+      <div
+        className={styles.main}
+        data-operator-name={operatorName}
+        data-policy-date-notice={policyDateNotice}
+      >
         <BackgroundVideo />
         <Ticker text={getCurrentPrompt()} />
 
@@ -40,12 +49,12 @@ export default function HomePageClient() {
           />
           <div style={{ position: "absolute", bottom: 20, left: "10%" }}>
             <p>
-              Call <a href={`tel:${HOTLINE_TEL}`}>{HOTLINE_DISPLAY}</a> and
+              Call <a href={`tel:${hotlineTel}`}>{hotlineDisplay}</a> and
               leave a voicemail.
             </p>
 
             <p style={{ fontSize: 12, marginTop: 8, opacity: 0.7 }}>
-              JOWCM is a voicemail hotline and live radio stream.              Voicemails may be played publicly on the stream. {SMS_INTERIM_AVAILABILITY} Operated by {OPERATOR_NAME}.{" "}
+              JOWCM is a voicemail hotline and live radio stream.              Voicemails may be played publicly on the stream. {smsInterimAvailability} Operated by {operatorName}.{" "}
               <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
             </p>
           </div>
