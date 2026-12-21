@@ -1,5 +1,12 @@
 import HomePageClient from "./HomePageClient";
 import { getCurrentPrompt, getISOWeek } from "@/utils/prompts";
+import {
+  HOTLINE_DISPLAY,
+  HOTLINE_TEL,
+  SMS_INTERIM_AVAILABILITY,
+  resolveOperator,
+  resolvePolicyRelease,
+} from "@/lib/site-config";
 
 export function generateMetadata() {
   const week = getISOWeek();
@@ -31,5 +38,16 @@ export function generateMetadata() {
 }
 
 export default function Home() {
-  return <HomePageClient />;
+  const operator = resolveOperator(process.env);
+  const policyRelease = resolvePolicyRelease(process.env);
+
+  return (
+    <HomePageClient
+      operatorName={operator.name}
+      policyDateNotice={policyRelease.notice}
+      hotlineDisplay={HOTLINE_DISPLAY}
+      hotlineTel={HOTLINE_TEL}
+      smsInterimAvailability={SMS_INTERIM_AVAILABILITY}
+    />
+  );
 }
