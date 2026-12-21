@@ -8,7 +8,7 @@ export default function Info() {
     <main className={styles.main}>
       <div className={styles.hero}>
         <div className={styles.logo}>
-          <img src="logo.svg"></img>
+          <img src="logo.svg" alt="JOWCM logo"></img>
           <div className={styles.buttonSpace}>
             <Call />
           </div>

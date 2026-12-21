@@ -8,13 +8,13 @@ import Ticker from "@/components/Ticker";
 import Flash from "@/components/Flash";
 import Voice from "@/components/Voice";
 import PromptButton from "@/components/PromptButton";
-import { MiniDialSplash } from "@/components/MiniDialSplash";
+import { DialSplash } from "@/components/DialSplash";
 import { getCurrentPrompt } from "@/utils/prompts";
 import { HOTLINE_DISPLAY, HOTLINE_TEL, OPERATOR_NAME, SMS_INTERIM_AVAILABILITY } from "@/lib/site-config";
 
 export default function HomePageClient() {
   return (
-    <MiniDialSplash>
+    <DialSplash>
       <div className={styles.main}>
         <BackgroundVideo />
         <Ticker text={getCurrentPrompt()} />
@@ -54,6 +54,6 @@ export default function HomePageClient() {
           <ThreeScene />
         </div>
       </div>
-    </MiniDialSplash>
+    </DialSplash>
   );
 }
