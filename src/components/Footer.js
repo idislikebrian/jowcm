@@ -6,7 +6,7 @@ const Footer = () => {
     <div>
       <p>Operated by {OPERATOR_NAME}.</p>
       <p>
-        "<a href="https://skfb.ly/p7VoG">PSX-Style Walkie-Talkie</a>" by PSX
+        &quot;<a href="https://skfb.ly/p7VoG">PSX-Style Walkie-Talkie</a>&quot; by PSX
         Game Assets is licensed under{" "}
         <a href="http://creativecommons.org/licenses/by/4.0/">
           Creative Commons Attribution

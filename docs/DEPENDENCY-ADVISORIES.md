@@ -1,25 +1,43 @@
 # Dependency advisory disposition
 
-Audit snapshot: 2026-12-21, using the committed lockfile and `npm audit --omit=optional`. No dependency upgrades were applied.
+Audit snapshot: 2026-12-21, after the isolated Next.js 16 migration, using `npm audit --omit=optional` with the committed lockfile. No forced or legacy peer-dependency resolution was used.
 
-## Findings
+## Main frontend result
 
-The audit reports 30 vulnerable package nodes: 12 moderate, 16 high, and 2 critical.
+The migration reduced the main application from **30 findings (2 critical, 16 high, 12 moderate)** to **3 high, 0 critical, 0 moderate**.
 
-Direct declared dependencies implicated by the audit:
+Remaining main-application chain:
 
-- **Production:** `next@14.2.4` (critical; audit's minimum non-major fix is `14.2.35`), `@farcaster/frame-sdk@^0.0.28` (high; audit proposes `0.2.1`, a major/API change), and `@react-three/drei@^9.117.3` (moderate; update within the Drei 9.x line after compatibility testing).
-- **Development only:** `eslint@^8` (moderate) and `eslint-config-next@14.2.4` (high; the audit's proposed `16.5.3` is a major toolchain change).
+- Direct: `@farcaster/miniapp-sdk@0.4.0` — high
+- Transitive: `@farcaster/quick-auth` — high
+- Transitive: `zod` — high
 
-The remaining findings are transitive. Production-reachable examples include `postcss`, `nanoid`, `picomatch`, `source-map-js`, `uuid`, `zod`, `@farcaster/frame-core`, and related graph packages. Development/build-only findings include `glob`, `cross-spawn`, `minimatch`, `flatted`, `js-yaml`, `@typescript-eslint/*`, `file-entry-cache`, `flat-cache`, and related ESLint graph packages. Exact reachability should be rechecked after each lockfile change with `npm audit --omit=optional` and `npm ls`.
+The remaining Zod advisory is in the Mini App SDK dependency graph. It was not safe to override or force a resolution. It requires upstream package remediation or a separately reviewed SDK update.
 
-## Minimum compatible remediation path
+## Separate Snap result
 
-1. Create a separate dependency-upgrade workstream; do not combine it with the SMS/public-policy remediation.
-2. First update `next` to the latest supported 14.2.x security release (audit identified `14.2.35` as the minimum non-major fix), then retest build, compliance, routes, and Vercel preview behavior.
-3. Update `@react-three/drei` within the compatible 9.x line and retest the three.js scene/pages.
-4. Evaluate `@farcaster/frame-sdk` to `0.2.1` only with an explicit API migration review; this is a breaking major upgrade from the declared 0.x range and can affect Snap/frame initialization.
-5. Update the ESLint toolchain separately (`eslint-config-next` and `eslint`) because the audit's proposed versions are major changes; lint is currently not an executable release gate because the repository has no non-interactive ESLint configuration.
-6. Re-run production/preview builds, compliance, unit tests, Snap checks, audit, and a manual dependency diff review before considering the blocker cleared.
+The independent `snap/` install and TypeScript build were run separately. Its audit reports **49 findings: 2 critical, 33 high, 13 moderate, 1 low**. The dominant sources are the independent Vercel CLI/toolchain graph, Hono/Snap packages, and transitive archive/process dependencies. These findings are not silently attributed to the main Next application and require a separate Snap dependency workstream.
 
-`npm audit fix --force` was not run as a mutation and is not an acceptable release procedure here: its proposed major upgrades carry regression risk. Disposition: **documented release blocker**, not silently waived. The current release must not claim a clean frontend dependency graph.
+## Migration changes
+
+- Next.js `14.2.4` → `16.5.3`
+- React / React DOM 18 → `19.3.1`
+- React Three Fiber 8 → `9.8.2`
+- Drei 9 → `10.7.9`
+- Three `0.170.x` → `0.187.0`
+- Framer Motion 12 → `15.0.3`
+- Deprecated `@farcaster/frame-sdk` → `@farcaster/miniapp-sdk@0.4.0`
+- ESLint 8 / Next 14 config → ESLint `9.39.5` / Next config `16.5.3`
+- `next lint` → ESLint flat-config CLI
+
+## Deferred work
+
+1. Obtain an upstream-fixed Mini App SDK/Zod chain or perform a separately reviewed SDK replacement.
+2. Assess and remediate the Snap dependency graph independently.
+3. Do not use `npm audit fix --force`, `--legacy-peer-deps`, or broad unreviewed upgrades.
+
+Official migration references:
+
+- https://nextjs.org/docs/app/guides/upgrading/version-16
+- https://nextjs.org/docs/app/guides/upgrading/version-15
+- https://react.dev/blog/2024/04/25/react-19-upgrade-guide

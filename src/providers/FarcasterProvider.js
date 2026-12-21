@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import sdk from '@farcaster/frame-sdk';
+import sdk from '@farcaster/miniapp-sdk';
 
 const FarcasterContext = createContext(null);
 
@@ -74,9 +74,9 @@ export function FarcasterProvider({ children }) {
       console.error('Mini App add rejected', reason);
     }
 
-    sdk.on('frameAdded', handleFrameAdded);
-    sdk.on('frameAddRejected', handleFrameAddRejected);
-    sdk.on('frameRemoved', handleFrameRemoved);
+    sdk.on('miniAppAdded', handleFrameAdded);
+    sdk.on('miniAppAddRejected', handleFrameAddRejected);
+    sdk.on('miniAppRemoved', handleFrameRemoved);
     sdk.on('notificationsEnabled', handleNotificationsEnabled);
     sdk.on('notificationsDisabled', handleNotificationsDisabled);
 
@@ -84,9 +84,9 @@ export function FarcasterProvider({ children }) {
 
     return () => {
       cancelled = true;
-      sdk.off('frameAdded', handleFrameAdded);
-      sdk.off('frameAddRejected', handleFrameAddRejected);
-      sdk.off('frameRemoved', handleFrameRemoved);
+      sdk.off('miniAppAdded', handleFrameAdded);
+      sdk.off('miniAppAddRejected', handleFrameAddRejected);
+      sdk.off('miniAppRemoved', handleFrameRemoved);
       sdk.off('notificationsEnabled', handleNotificationsEnabled);
       sdk.off('notificationsDisabled', handleNotificationsDisabled);
     };
@@ -98,7 +98,7 @@ export function FarcasterProvider({ children }) {
   }, []);
 
   const addMiniApp = useCallback(async () => {
-    const result = await sdk.actions.addFrame();
+    const result = await sdk.actions.addMiniApp();
 
     if (result?.notificationDetails) {
       updateClientContext({

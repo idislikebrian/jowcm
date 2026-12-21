@@ -11,10 +11,6 @@ export default function MiniAppActions() {
 
   const isAdded = Boolean(context?.client?.added);
 
-  if (!isMiniApp) {
-    return null;
-  }
-
   useEffect(() => {
     if (!saveError) {
       return undefined;
@@ -26,6 +22,10 @@ export default function MiniAppActions() {
 
     return () => window.clearTimeout(timeoutId);
   }, [saveError]);
+
+  if (!isMiniApp) {
+    return null;
+  }
 
   async function handleSave() {
     setIsSaving(true);

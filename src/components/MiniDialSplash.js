@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import sdk from '@farcaster/frame-sdk';
+import sdk from '@farcaster/miniapp-sdk';
 import styles from './MiniDialSplash.module.css';
 import { useFarcasterMiniApp } from '@/providers/FarcasterProvider';
 
@@ -27,19 +27,22 @@ function detectMiniAppShell() {
   }
 }
 
+const subscribeToShell = () => () => {};
+const getServerShell = () => false;
+
 export function MiniDialSplash({ children }) {
   const force = process.env.NEXT_PUBLIC_FORCE_MINI_SPLASH === 'true';
   const { isMiniApp, isReady, setReady } = useFarcasterMiniApp();
   const [sdkContextAvailable, setSdkContextAvailable] = useState(force);
-  const [hostEnvironmentDetected, setHostEnvironmentDetected] = useState(force);
+  const hostEnvironmentDetected = useSyncExternalStore(
+    subscribeToShell,
+    detectMiniAppShell,
+    getServerShell,
+  );
   const enabled = isMiniApp || sdkContextAvailable || hostEnvironmentDetected || force;
 
   const [step, setStep] = useState(0);
-  const [finished, setFinished] = useState(false);
-
-  useEffect(() => {
-    setHostEnvironmentDetected(detectMiniAppShell());
-  }, []);
+  const finished = step >= DIAL_SEQUENCE.length;
 
   useEffect(() => {
     let cancelled = false;
@@ -70,7 +73,6 @@ export function MiniDialSplash({ children }) {
       return () => clearTimeout(t);
     }
 
-    setFinished(true);
   }, [step, enabled, finished]);
 
   // 2️⃣ Signal readiness only once the splash is complete inside Mini App clients
