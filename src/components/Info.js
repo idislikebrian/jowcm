@@ -1,19 +1,20 @@
 import styles from "../app/page.module.css";
 import Image from "next/image";
 import Call from "./Call";
+import { SMS_INTERIM_AVAILABILITY, STREAMING_SCHEDULE } from "@/lib/site-config";
 
 export default function Info() {
   return (
     <main className={styles.main}>
       <div className={styles.hero}>
         <div className={styles.logo}>
-          <img src="logo.svg"></img>
+          <img src="logo.svg" alt="JOWCM logo"></img>
           <div className={styles.buttonSpace}>
             <Call />
           </div>
         </div>
         <div className={styles.schedule}>
-          <p>Streaming every Tuesday 11:00 to 14:00 Eastern</p>
+          <p>{STREAMING_SCHEDULE}</p>
         </div>
         <div className={styles.tutorial}>
           <div>
@@ -41,9 +42,10 @@ export default function Info() {
             doing so.
           </p>
           <p className={styles.fine}>
-            * For now, the recordings max out at around 2m 40s — If you have a
-            long story you will have to leave two messages.
+            * Recordings max out at 60 seconds — if you have a long story, call
+            back and leave another message.
           </p>
+          <p className={styles.fine}>{SMS_INTERIM_AVAILABILITY}</p>
         </div>
       </div>
     </main>

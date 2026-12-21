@@ -20,14 +20,6 @@ export default function Popup({
 
   const [zIndex, setZIndex] = useState(zIndexCounter);
 
-  // z-index stacking
-  useEffect(() => {
-    if (isOpen) {
-      zIndexCounter += 1;
-      setZIndex(zIndexCounter);
-    }
-  }, [isOpen]);
-
   // click-outside close
   useEffect(() => {
     function handleClick(e) {
@@ -51,6 +43,12 @@ export default function Popup({
         <motion.div
           className={styles.overlay}
           style={{ zIndex }}
+          onAnimationStart={() => {
+            if (isOpen) {
+              zIndexCounter += 1;
+              setZIndex(zIndexCounter);
+            }
+          }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

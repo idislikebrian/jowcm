@@ -8,12 +8,13 @@ import Ticker from "@/components/Ticker";
 import Flash from "@/components/Flash";
 import Voice from "@/components/Voice";
 import PromptButton from "@/components/PromptButton";
-import { MiniDialSplash } from "@/components/MiniDialSplash";
+import { DialSplash } from "@/components/DialSplash";
 import { getCurrentPrompt } from "@/utils/prompts";
+import { HOTLINE_DISPLAY, HOTLINE_TEL, OPERATOR_NAME, SMS_INTERIM_AVAILABILITY } from "@/lib/site-config";
 
 export default function HomePageClient() {
   return (
-    <MiniDialSplash>
+    <DialSplash>
       <div className={styles.main}>
         <BackgroundVideo />
         <Ticker text={getCurrentPrompt()} />
@@ -38,13 +39,14 @@ export default function HomePageClient() {
             ]}
           />
           <div style={{ position: "absolute", bottom: 20, left: "10%" }}>
-            <p>You can also text (601) 688-7433 to start.</p>
+            <p>
+              Call <a href={`tel:${HOTLINE_TEL}`}>{HOTLINE_DISPLAY}</a> and
+              leave a voicemail.
+            </p>
 
             <p style={{ fontSize: 12, marginTop: 8, opacity: 0.7 }}>
-              By texting, you agree to receive messages from JOWCM. Message
-              frequency varies. Message & data rates may apply. Reply STOP to
-              opt out, HELP for help. See <a href="/privacy">Privacy</a> and{" "}
-              <a href="/terms">Terms</a>.
+              JOWCM is a voicemail hotline and live radio stream.              Voicemails may be played publicly on the stream. {SMS_INTERIM_AVAILABILITY} Operated by {OPERATOR_NAME}.{" "}
+              <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
             </p>
           </div>
           <Voice />
@@ -52,6 +54,6 @@ export default function HomePageClient() {
           <ThreeScene />
         </div>
       </div>
-    </MiniDialSplash>
+    </DialSplash>
   );
 }

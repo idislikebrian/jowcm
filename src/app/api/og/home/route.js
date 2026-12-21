@@ -23,7 +23,6 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const week = normalizeWeek(searchParams.get("week"));
   const prompt = trimPrompt(getPromptForWeek(week));
-  const phoneImageUrl = new URL("/phone-02.svg", request.url).toString();
 
   return new ImageResponse(
     <div
@@ -38,18 +37,22 @@ export async function GET(request) {
         fontFamily: "Helvetica, Arial, sans-serif",
       }}
     >
-      <img
-        src={phoneImageUrl}
-        alt="Phone"
-        style={{
-          position: "absolute",
-          top: "36px",
-          right: "42px",
-          width: "200px",
-          height: "200px",
-          objectFit: "contain",
-        }}
-      />
+        <svg
+          viewBox="0 0 200 200"
+          aria-label="Phone"
+          role="img"
+          style={{
+            position: "absolute",
+            top: "36px",
+            right: "42px",
+            width: "200px",
+            height: "200px",
+          }}
+        >
+          <rect x="42" y="18" width="116" height="164" rx="18" fill="#111111" />
+          <rect x="52" y="32" width="96" height="128" rx="8" fill="#fffff1" />
+          <circle cx="100" cy="172" r="5" fill="#fffff1" />
+        </svg>
 
       <div
         style={{
