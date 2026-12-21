@@ -59,13 +59,26 @@ export const MAX_RECORDING_SECONDS = 60;
 export const POLICY_DRAFT_NOTICE =
   "Draft policy — not effective. The effective date will be set when this revision is publicly released.";
 
-const POLICY_DATE_PATTERN = /^[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}$/;
+const POLICY_DATE_PATTERN = /^([A-Z][a-z]+) ([0-9]{1,2}), ([0-9]{4})$/;
+const POLICY_MONTHS = new Map([
+  ["January", 0], ["February", 1], ["March", 2], ["April", 3],
+  ["May", 4], ["June", 5], ["July", 6], ["August", 7],
+  ["September", 8], ["October", 9], ["November", 10], ["December", 11],
+]);
 
 export function policyReleaseDateProblem(raw) {
   const value = typeof raw === "string" ? raw.trim() : "";
   if (!value) return "is not set";
   if (/pending|placeholder|todo|tbd|not set|unknown|unreleased/i.test(value)) return "looks like a placeholder";
-  if (!POLICY_DATE_PATTERN.test(value) || Number.isNaN(Date.parse(value))) return "must be a real date formatted like December 20, 2026";
+  const match = value.match(POLICY_DATE_PATTERN);
+  if (!match || Number.isNaN(Date.parse(value))) return "must be a real date formatted like December 20, 2026";
+  const [, monthName, dayText, yearText] = match;
+  const day = Number(dayText);
+  const year = Number(yearText);
+  const parsed = new Date(Date.UTC(year, POLICY_MONTHS.get(monthName), day));
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== POLICY_MONTHS.get(monthName) || parsed.getUTCDate() !== day) {
+    return "must be a real calendar date formatted like December 20, 2026";
+  }
   return null;
 }
 

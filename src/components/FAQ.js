@@ -76,7 +76,7 @@ const faqItems = [
   {
     question: "Will any information be shared with third parties?",
     answer:
-      "We don't sell or share your information with third parties for marketing, and mobile opt-in data is never shared with third parties. We use service providers to run the hotline (such as phone and text delivery and hosting). See our Privacy Policy. We'll never publish your phone number.",
+      "We don't sell or share your information for marketing, and mobile opt-in data is never shared for marketing. Twilio handles phone and text delivery; Vercel hosts the website. See our Privacy Policy. We'll never publish your phone number.",
   },
   {
     question: "How do call streaks work?",

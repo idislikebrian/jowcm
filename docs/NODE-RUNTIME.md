@@ -19,15 +19,17 @@ Active LTS, tested locally. Next 14.2.4 declares `node >=18.17.0`. Vercel also n
 (no Node 26 installed here, and downloading a runtime binary was out of scope). Moving to 26.x later only means editing the two pin files.
 
 ## Compatibility evidence (local, this commit)
-| Node | `next build` | `npm run verify:compliance` (33 checks) |
+| Node | `next build` | `npm run verify:compliance` (39 tests) |
 |---|---|---|
-| 24.24.0 | pass | 33/33 |
-| 22.22.0 | pass | 33/33 |
+| 24.24.0 | pass | 38 pass, 1 conditional skip |
+| 22.22.0 | pass | 38 pass, 1 conditional skip |
 | 20.x | not re-run: it is the version Vercel rejects | – |
 
-Re-run: `NEXT_PUBLIC_OPERATOR_LEGAL_NAME="<name>" npm run build && npm run verify:compliance`
+For a preview/draft verification (the policy date remains intentionally unset):
+`export NEXT_PUBLIC_OPERATOR_LEGAL_NAME="Brian Felix" VERCEL_ENV=preview; npm run build && NEXT_PUBLIC_OPERATOR_LEGAL_NAME="Brian Felix" VERCEL_ENV=preview npm run verify:compliance`
+For a production build, also provide the owner-selected `NEXT_PUBLIC_POLICY_EFFECTIVE_DATE`; production builds fail closed when either required value is absent or invalid.
 (set `JOWCM_BE_PATH` to a backend checkout to also assert `compliance/contract.json` is byte-identical to the backend's).
 
 ## Operator name and builds
 `NEXT_PUBLIC_OPERATOR_LEGAL_NAME` is **required** for production builds (they fail without it). Vercel *preview* builds render a clearly marked
-placeholder and `noindex`. The legal name is an owner decision; nothing in this repo invents one.
+placeholder and `noindex`. The approved legal operator identity is **Brian Felix** (Sole Proprietor; Twilio identity verified). Production configuration must use that exact value.

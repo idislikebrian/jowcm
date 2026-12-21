@@ -15,7 +15,7 @@ import {
 export const metadata = {
   title: "Text confirmations — JOWCM",
   description:
-    "How to opt in to the optional JOWCM confirmation text when you call the hotline.",
+    "Current availability and future consent details for JOWCM confirmation texts.",
 };
 
 export default function SmsPage() {

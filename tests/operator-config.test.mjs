@@ -65,6 +65,20 @@ test("production requires an explicit, non-placeholder policy release date", () 
   }
 });
 
+test("production rejects calendar-invalid policy dates instead of normalizing them", () => {
+  for (const value of [
+    "February 29, 2027",
+    "April 31, 2027",
+    "2027-02-29",
+    "2027-13-01",
+  ]) {
+    assert.throws(
+      () => resolvePolicyRelease({ ...prod, NEXT_PUBLIC_POLICY_EFFECTIVE_DATE: value }),
+      /NEXT_PUBLIC_POLICY_EFFECTIVE_DATE/
+    );
+  }
+});
+
 test("preview always identifies policies as unpublished drafts, even if a date is supplied", () => {
   const result = resolvePolicyRelease({
     ...preview,
