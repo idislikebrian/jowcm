@@ -38,12 +38,21 @@ test("contract.json is internally consistent", () => {
   assert.ok(contract.sms.sampleBody.includes(contract.sms.ratesPhrase));
 });
 
-test("/sms accurately states the interim SMS-off availability without offering an active opt-in", () => {
+test("/sms publishes the planned consent flow while keeping SMS enrollment disabled", () => {
   const t = text("sms");
   assert.ok(t.includes("Text confirmations are not available during this interim release"));
   assert.ok(t.includes("no text is requested or sent"));
   assert.ok(t.includes("No new opt-in is collected"));
-  assert.doesNotMatch(t, /press 1 now|To receive the text, press 1/i);
+  assert.ok(t.includes("Planned post-approval consent flow"));
+  assert.ok(t.includes(norm(CONSENT_SCRIPT_TEXT)), "exact backend consent script missing from /sms");
+  assert.match(t, /before the voicemail recording prompt/i);
+  assert.match(t, /pressing 1[^.]*affirmative consent/i);
+  assert.match(t, /other key or remaining silent[^.]*declined consent/i);
+  assert.match(t, /one confirmation text per opted-in call/i);
+  for (const field of ["call SID", "caller number", "keypad response", "timestamp", "consent-script version", "exact script played"]) {
+    assert.ok(t.includes(field), `consent record field missing: ${field}`);
+  }
+  assert.match(t, /Either response still allows the caller to leave a voicemail/i);
 });
 
 test("/sms documents STOP, HELP and START (and that START does not opt you in)", () => {
@@ -52,7 +61,6 @@ test("/sms documents STOP, HELP and START (and that START does not opt you in)",
     assert.ok(new RegExp(`Reply ${k}\\b`).test(t), `/sms does not tell users to reply ${k}`);
   }
   assert.match(t, /START does not create consent or sign anyone up/);
-  assert.doesNotMatch(t, /press 1/);
 });
 
 test("/terms documents START and never overstates it", () => {
