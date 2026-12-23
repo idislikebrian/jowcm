@@ -29,15 +29,33 @@ export default function SmsPage() {
         <p style={{ marginTop: 10 }}>Operated by {OPERATOR_NAME}.</p>
 
         <p style={{ marginTop: 20 }}>{SMS_INTERIM_AVAILABILITY}</p>
-        <p>Existing STOP/START consent records remain preserved; no new confirmation text is requested or sent during this interim release.</p>
+        <p>Existing STOP/START consent records remain preserved; no new confirmation text is requested or sent during this interim release. No new opt-in is collected while confirmations are disabled.</p>
 
-        <h2 style={{ marginTop: 30 }}>SMS status</h2>
-        <p>{SMS_INTERIM_AVAILABILITY}</p>
-
-        <p style={{ marginTop: 16 }}>
-          Existing STOP, START, and HELP handling remains documented for prior
-          consent records. No new opt-in is collected while confirmations are
-          disabled.
+        <h2 style={{ marginTop: 30 }}>Planned post-approval consent flow</h2>
+        <p>
+          After A2P approval and a separate activation, the automated Twilio
+          Voice flow will play the following prompt after the caller connects
+          and before the voicemail recording prompt. The disclosure plays
+          uninterrupted, followed by the short keypad prompt:
+        </p>
+        <blockquote style={{ margin: "16px 0", paddingLeft: 16, borderLeft: "2px solid currentColor" }}>
+          {CONSENT_SCRIPT_TEXT}
+        </blockquote>
+        <ul>
+          <li>Pressing <strong>1</strong> is affirmative consent.</li>
+          <li>Pressing any other key or remaining silent is declined consent.</li>
+          <li>Either response still allows the caller to leave a voicemail.</li>
+          <li>At most one confirmation text is sent per opted-in call.</li>
+        </ul>
+        <p>
+          For an opted-in call, consent is recorded with the Twilio call SID,
+          caller number, keypad response, timestamp, consent-script version,
+          and exact script played. Consent applies to that call only.
+        </p>
+        <p>
+          This is planned post-approval behavior only. {SMS_INTERIM_AVAILABILITY}
+          SMS enrollment remains unavailable until A2P approval and a separate
+          activation decision.
         </p>
 
         <h2 style={{ marginTop: 30 }}>How call streaks work</h2>
