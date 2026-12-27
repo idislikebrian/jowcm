@@ -34,7 +34,9 @@ test("site-config constants equal the backend contract", () => {
 
 test("contract.json is internally consistent", () => {
   assert.equal(contract.consent.scriptText, `${contract.consent.disclosureText} ${contract.consent.promptText}`);
-  assert.ok(contract.sms.sampleBody.length <= contract.sms.singleSegmentMaxChars);
+  // The body is UCS-2 (emoji), 67 UTF-16 units per concatenated segment; it must fit the contract's segment budget.
+  assert.ok(Number.isInteger(contract.sms.maxSegments) && contract.sms.maxSegments >= 1);
+  assert.ok(contract.sms.sampleBody.length <= contract.sms.maxSegments * 67);
   assert.ok(contract.sms.sampleBody.includes(contract.sms.ratesPhrase));
 });
 

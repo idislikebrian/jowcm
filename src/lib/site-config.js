@@ -127,8 +127,9 @@ export const STREAK_RULES = [
   "If 48 hours or more have passed, your next call restarts your streak at 1.",
 ];
 
+// Must equal compliance/contract.json sms.sampleBody (the backend template, COB-978). Multi-line, 3 SMS segments.
 export const SAMPLE_CONFIRMATION =
-  "JOWCM: Voice #123 received. Streak: 2. Msg&data rates may apply. Reply STOP to opt out, HELP for help.";
+  "Journaling\nOutdoors\nWould\nCure\nMe\n-----\nYour voice (123) is out there now.\n🔥 Streak: 2 - back again\n\nMsg&data rates may apply.\nReply STOP to opt out, HELP for help.";
 
 // Carrier-required statement about mobile opt-in data.
 export const NO_SHARING_STATEMENT =
