@@ -71,13 +71,13 @@ export default function PrivacyPage() {
           <li>To keep records of text consent and comply with legal and carrier requirements</li>
           <li>To operate and troubleshoot the service</li>
         </ul>
+        <p>{SMS_AVAILABILITY}</p>
         <p>
           If you decline texts, we still store your phone number and call
           streak so the hotline works; we just do not text you.
         </p>
 
         <h2 style={{ marginTop: 30 }}>Data Sharing</h2>
-        <p>{SMS_AVAILABILITY}</p>
         <p>{SERVICE_PROVIDER_STATEMENT}</p>
 
         <h2 style={{ marginTop: 30 }}>Data Storage</h2>
