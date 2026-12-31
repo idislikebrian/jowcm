@@ -155,7 +155,8 @@ test("every public page names the one configured operator, and none shows a diff
   }
 });
 
-test("when JOWCM_BE_PATH is set, this repo's contract is byte-identical to the backend's", { skip: !process.env.JOWCM_BE_PATH }, () => {
+test("this repo's contract is byte-identical to the backend's", () => {
+  assert.ok(process.env.JOWCM_BE_PATH, "set JOWCM_BE_PATH to a jowcm-be checkout on the branch being released");
   const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
   assert.equal(sha(new URL("../compliance/contract.json", import.meta.url)), sha(`${process.env.JOWCM_BE_PATH}/compliance/contract.json`));
 });

@@ -60,9 +60,11 @@ The route validates basic input, simulates delivery to a small mock subscriber l
 ```bash
 npm run lint
 npm run build
-npm run verify:compliance
+JOWCM_BE_PATH=/path/to/jowcm-be npm run verify:compliance
 npm run test:config
 ```
+
+`verify:compliance` compares `compliance/contract.json` with the backend's copy, so `JOWCM_BE_PATH` must point to a `jowcm-be` checkout on the branch being released.
 
 ## Deployment
 
