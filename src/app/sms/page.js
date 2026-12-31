@@ -5,9 +5,7 @@ import {
   HOTLINE_TEL,
   NO_SHARING_STATEMENT,
   OPERATOR_NAME,
-  PROGRAM_NAME,
   SAMPLE_CONFIRMATION,
-  SMS_INTERIM_AVAILABILITY,
   STREAK_RULES,
   SUPPORT_EMAIL,
 } from "@/lib/site-config";
@@ -15,7 +13,7 @@ import {
 export const metadata = {
   title: "Text confirmations — JOWCM",
   description:
-    "Current availability and future consent details for JOWCM confirmation texts.",
+    "How JOWCM's optional text confirmations work, and how to opt out.",
 };
 
 export default function SmsPage() {
@@ -25,37 +23,48 @@ export default function SmsPage() {
         className={styles.content}
         style={{ maxWidth: 640, margin: "0 auto", padding: "120px 20px 40px" }}
       >
-        <h1>Optional text confirmations — JOWCM</h1>
+        <h1>Optional text confirmations</h1>
         <p style={{ marginTop: 10 }}>Operated by {OPERATOR_NAME}.</p>
 
-        <p style={{ marginTop: 20 }}>{SMS_INTERIM_AVAILABILITY}</p>
-        <p>Existing STOP/START consent records remain preserved; no new confirmation text is requested or sent during this interim release. No new opt-in is collected while confirmations are disabled.</p>
-
-        <h2 style={{ marginTop: 30 }}>Planned post-approval consent flow</h2>
-        <p>
-          After A2P approval and a separate activation, the automated Twilio
-          Voice flow will play the following prompt after the caller connects
-          and before the voicemail recording prompt. The disclosure plays
-          uninterrupted, followed by the short keypad prompt:
+        <p style={{ marginTop: 20 }}>
+          When you call the Journaling Outdoors Would Cure Me hotline at{" "}
+          <a href={`tel:${HOTLINE_TEL}`}>{HOTLINE_DISPLAY}</a>, you can choose
+          to get one text confirming your voicemail came through, with your
+          voice number and your call streak. Texts are optional. You can always
+          leave a voicemail without one.
         </p>
+
+        <h2 style={{ marginTop: 30 }}>How you opt in</h2>
+        <p>Before the recording tone, the hotline plays this message:</p>
         <blockquote style={{ margin: "16px 0", paddingLeft: 16, borderLeft: "2px solid currentColor" }}>
           {CONSENT_SCRIPT_TEXT}
         </blockquote>
         <ul>
-          <li>Pressing <strong>1</strong> is affirmative consent.</li>
-          <li>Pressing any other key or remaining silent is declined consent.</li>
-          <li>Either response still allows the caller to leave a voicemail.</li>
-          <li>At most one confirmation text is sent per opted-in call.</li>
+          <li>
+            Press <strong>1</strong> to get the text. That&apos;s your consent,
+            and it covers that one call.
+          </li>
+          <li>
+            Press <strong>2</strong>, any other key, or just wait, and no text
+            is sent.
+          </li>
+          <li>Either way, you can still leave your voicemail.</li>
+          <li>You get at most one text per call where you pressed 1.</li>
         </ul>
         <p>
-          For an opted-in call, consent is recorded with the Twilio call SID,
-          caller number, keypad response, timestamp, consent-script version,
-          and exact script played. Consent applies to that call only.
+          When you press 1, we record the call ID, your phone number, the key
+          you pressed, the time, and the version and exact wording of the
+          message you heard.
         </p>
+
+        <h2 style={{ marginTop: 30 }}>What the text looks like</h2>
+        <blockquote style={{ margin: "16px 0", paddingLeft: 16, borderLeft: "2px solid currentColor" }}>
+          {SAMPLE_CONFIRMATION}
+        </blockquote>
         <p>
-          This is planned post-approval behavior only. {SMS_INTERIM_AVAILABILITY}
-          SMS enrollment remains unavailable until A2P approval and a separate
-          activation decision.
+          Message frequency: one text per call where you opt in. Message and
+          data rates may apply. Carriers are not liable for delayed or
+          undelivered messages.
         </p>
 
         <h2 style={{ marginTop: 30 }}>How call streaks work</h2>
@@ -71,20 +80,13 @@ export default function SmsPage() {
           ))}
         </ul>
 
-        <h2 style={{ marginTop: 30 }}>SMS status</h2>
-        <p>{SMS_INTERIM_AVAILABILITY}</p>
-
-        <h2 style={{ marginTop: 30 }}>Opt out and help</h2>
+        <h2 style={{ marginTop: 30 }}>Stop, help and restart</h2>
         <p>
-          Reply <strong>STOP</strong> to any text to opt out. Reply{" "}
-          <strong>HELP</strong> for help, or email{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
-        </p>
-        <p>
-          Reply <strong>START</strong> after STOP to resume handling for prior
-          consent records; START does not create consent or sign anyone up. If
-          confirmations are enabled in a future release, the system is limited
-          to one confirmation text per opted-in call.
+          Reply <strong>STOP</strong> to any text and JOWCM won&apos;t text you
+          again. Reply <strong>HELP</strong> for help, or email{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. If you change
+          your mind after STOP, reply <strong>START</strong>. START only lifts
+          the block. You still choose texts call by call by pressing 1.
         </p>
 
         <h2 style={{ marginTop: 30 }}>Your information</h2>

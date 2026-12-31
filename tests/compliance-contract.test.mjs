@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   CONSENT_SCRIPT_TEXT, SAMPLE_CONFIRMATION, STREAK_RULES, MAX_RECORDING_SECONDS, HOTLINE_DISPLAY,
-  POLICY_DATE_NOTICE, POLICY_IS_DRAFT, SERVICE_PROVIDER_STATEMENT,
+  NO_SHARING_STATEMENT, POLICY_DATE_NOTICE, POLICY_IS_DRAFT, SERVICE_PROVIDER_STATEMENT, SMS_AVAILABILITY,
 } from "../src/lib/site-config.js";
 
 const contract = JSON.parse(readFileSync(new URL("../compliance/contract.json", import.meta.url), "utf8"));
@@ -38,35 +38,53 @@ test("contract.json is internally consistent", () => {
   assert.ok(contract.sms.sampleBody.includes(contract.sms.ratesPhrase));
 });
 
-test("/sms publishes the planned consent flow while keeping SMS enrollment disabled", () => {
+test("/sms publishes the live opt-in flow with the exact script and sample text", () => {
   const t = text("sms");
-  assert.ok(t.includes("Text confirmations are not available during this interim release"));
-  assert.ok(t.includes("no text is requested or sent"));
-  assert.ok(t.includes("No new opt-in is collected"));
-  assert.ok(t.includes("Planned post-approval consent flow"));
+  assert.ok(t.includes("Before the recording tone, the hotline plays this message:"));
   assert.ok(t.includes(norm(CONSENT_SCRIPT_TEXT)), "exact backend consent script missing from /sms");
-  assert.match(t, /before the voicemail recording prompt/i);
-  assert.match(t, /pressing 1[^.]*affirmative consent/i);
-  assert.match(t, /other key or remaining silent[^.]*declined consent/i);
-  assert.match(t, /one confirmation text per opted-in call/i);
-  for (const field of ["call SID", "caller number", "keypad response", "timestamp", "consent-script version", "exact script played"]) {
+  assert.ok(t.includes(norm(SAMPLE_CONFIRMATION)), "exact sample confirmation missing from /sms");
+  assert.match(t, /Press 1 to get the text\. That's your consent, and it covers that one call\./);
+  assert.match(t, /Press 2 ?, any other key, or just wait, and no text is sent\./);
+  assert.ok(t.includes("Either way, you can still leave your voicemail."));
+  assert.ok(t.includes("You get at most one text per call where you pressed 1."));
+  for (const field of ["call ID", "your phone number", "the key you pressed", "the time", "the version and exact wording of the message you heard"]) {
     assert.ok(t.includes(field), `consent record field missing: ${field}`);
   }
-  assert.match(t, /Either response still allows the caller to leave a voicemail/i);
 });
 
 test("/sms documents STOP, HELP and START (and that START does not opt you in)", () => {
   const t = text("sms");
   for (const k of [contract.sms.optOutKeyword, contract.sms.helpKeyword, contract.sms.resumeKeyword]) {
-    assert.ok(new RegExp(`Reply ${k}\\b`).test(t), `/sms does not tell users to reply ${k}`);
+    assert.ok(new RegExp(`[Rr]eply ${k}\\b`).test(t), `/sms does not tell users to reply ${k}`);
   }
-  assert.match(t, /START does not create consent or sign anyone up/);
+  assert.match(t, /START only lifts the block\. You still choose texts call by call by pressing 1\./);
 });
 
-test("/terms documents START and never overstates it", () => {
+test("/terms documents START and that pressing 1 is the only opt-in", () => {
   const t = text("terms");
-  assert.match(t, /Resume after STOP by replying START/);
-  assert.match(t, /START does not create consent or sign anyone up/);
+  assert.match(t, /Pressing 1 during a call is the only way to opt in, and it covers that call only\./);
+  assert.match(t, /Reply STOP to opt out, HELP for help, or START after STOP to allow texts again\./);
+});
+
+test("home, terms and privacy state the shared texting availability line", () => {
+  for (const route of ["index", "terms", "privacy"]) {
+    assert.ok(text(route).includes(SMS_AVAILABILITY), `${route}: SMS_AVAILABILITY missing`);
+  }
+});
+
+test("mobile opt-in no-sharing statement is on /sms and /terms", () => {
+  for (const route of ["sms", "terms"]) {
+    assert.ok(text(route).includes(NO_SHARING_STATEMENT), `${route}: no-sharing statement missing`);
+  }
+});
+
+test("no page or FAQ still describes texting as interim, unavailable or planned", () => {
+  const stale = /interim|currently unavailable|temporarily unavailable|not available during|post-approval|A2P approval|future release|while confirmations are disabled/i;
+  for (const route of ["index", "sms", "terms", "privacy"]) assert.doesNotMatch(text(route), stale, `${route}: stale texting copy`);
+  // Not in the prerendered HTML (opened on demand), so check their source.
+  for (const f of ["FAQ.js", "Info.js"]) {
+    assert.doesNotMatch(readFileSync(new URL(`../src/components/${f}`, import.meta.url), "utf8"), stale, `${f}: stale texting copy`);
+  }
 });
 
 test("/sms explains the streak thresholds from the contract (24 and 48 hours)", () => {
@@ -94,7 +112,7 @@ test("provider disclosure distinguishes third parties from self-hosted component
 
 test("one text per call, rates and one-per-call frequency are stated", () => {
   const t = text("sms");
-  assert.match(t, /one confirmation text per opted-in call/i);
+  assert.match(t, /Message frequency: one text per call where you opt in\./);
   assert.ok(t.includes("Message and data rates may apply"));
   assert.equal(contract.sms.textsPerCall, 1);
 });

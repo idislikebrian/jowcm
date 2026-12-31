@@ -3,7 +3,7 @@ import { getCurrentPrompt, getISOWeek } from "@/utils/prompts";
 import {
   HOTLINE_DISPLAY,
   HOTLINE_TEL,
-  SMS_INTERIM_AVAILABILITY,
+  SMS_AVAILABILITY,
   resolveOperator,
   resolvePolicyRelease,
 } from "@/lib/site-config";
@@ -47,7 +47,7 @@ export default function Home() {
       policyDateNotice={policyRelease.notice}
       hotlineDisplay={HOTLINE_DISPLAY}
       hotlineTel={HOTLINE_TEL}
-      smsInterimAvailability={SMS_INTERIM_AVAILABILITY}
+      smsAvailability={SMS_AVAILABILITY}
     />
   );
 }

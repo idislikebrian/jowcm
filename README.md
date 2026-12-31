@@ -71,7 +71,7 @@ The site is a standalone frontend. Before deploying:
 - verify the homepage loads
 - verify `/api/og/home` renders locally
 - verify the metadata on the homepage points to the dynamic OG image
-- verify the public privacy, terms, and SMS-off pages
+- verify the public privacy, terms, and text-confirmation (`/sms`) pages
 
 ## Environment Notes
 

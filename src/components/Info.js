@@ -1,7 +1,7 @@
 import styles from "../app/page.module.css";
 import Image from "next/image";
 import Call from "./Call";
-import { SMS_INTERIM_AVAILABILITY, STREAMING_SCHEDULE } from "@/lib/site-config";
+import { SMS_AVAILABILITY, STREAMING_SCHEDULE } from "@/lib/site-config";
 
 export default function Info() {
   return (
@@ -45,7 +45,7 @@ export default function Info() {
             * Recordings max out at 60 seconds — if you have a long story, call
             back and leave another message.
           </p>
-          <p className={styles.fine}>{SMS_INTERIM_AVAILABILITY}</p>
+          <p className={styles.fine}>{SMS_AVAILABILITY}</p>
         </div>
       </div>
     </main>
