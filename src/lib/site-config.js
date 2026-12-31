@@ -101,8 +101,8 @@ export const POLICY_EFFECTIVE_DATE = policyRelease.date;
 export const POLICY_IS_DRAFT = policyRelease.isDraft;
 export const POLICY_DATE_NOTICE = policyRelease.notice;
 
-export const SMS_INTERIM_AVAILABILITY =
-  "Text confirmations are not available during this interim release. Voicemail remains fully available; no text is requested or sent.";
+export const SMS_AVAILABILITY =
+  "Text confirmations are optional. Press 1 during your call to get one text confirming your voicemail. Message and data rates may apply. Reply STOP to opt out.";
 export const STREAMING_SCHEDULE = "Streaming schedule will be announced.";
 export const SERVICE_PROVIDER_STATEMENT =
   "Twilio and Vercel are third-party service providers: Twilio handles telephone and text delivery, and Vercel hosts the website. PostgreSQL and AzuraCast are self-hosted software components operated by JOWCM, not third-party vendors. They process or store data only as needed to operate the service.";

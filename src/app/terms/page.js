@@ -6,7 +6,7 @@ import {
   OPERATOR_NAME,
   POLICY_DATE_NOTICE,
   PROGRAM_NAME,
-  SMS_INTERIM_AVAILABILITY,
+  SMS_AVAILABILITY,
   SUPPORT_EMAIL,
 } from "@/lib/site-config";
 
@@ -50,9 +50,13 @@ export default function TermsPage() {
           publish your phone number. You keep ownership of what you record.
         </p>
 
-        <h2 style={{ marginTop: 30 }}>Text confirmations are temporarily unavailable</h2>
-        <p>{SMS_INTERIM_AVAILABILITY}</p>
-        <p>STOP and START handling remains available for existing consent records. Resume after STOP by replying START; START does not create consent or sign anyone up. No new SMS opt-in is offered while confirmations are disabled.</p>
+        <h2 style={{ marginTop: 30 }}>Text confirmations are optional</h2>
+        <p>{SMS_AVAILABILITY}</p>
+        <p>
+          Pressing 1 during a call is the only way to opt in, and it covers
+          that call only. Reply STOP to opt out, HELP for help, or START after
+          STOP to allow texts again.
+        </p>
 
         <h2 style={{ marginTop: 30 }}>Mobile information</h2>
         <p>{NO_SHARING_STATEMENT}</p>

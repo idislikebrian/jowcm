@@ -16,7 +16,7 @@ export default function HomePageClient({
   policyDateNotice,
   hotlineDisplay,
   hotlineTel,
-  smsInterimAvailability,
+  smsAvailability,
 }) {
   return (
     <DialSplash>
@@ -54,7 +54,7 @@ export default function HomePageClient({
             </p>
 
             <p style={{ fontSize: 12, marginTop: 8, opacity: 0.7 }}>
-              JOWCM is a voicemail hotline and live radio stream.              Voicemails may be played publicly on the stream. {smsInterimAvailability} Operated by {operatorName}.{" "}
+              JOWCM is a voicemail hotline and live radio stream.              Voicemails may be played publicly on the stream. {smsAvailability} Operated by {operatorName}.{" "}
               <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
             </p>
           </div>

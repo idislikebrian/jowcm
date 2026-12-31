@@ -5,7 +5,7 @@ import {
   POLICY_DATE_NOTICE,
   PROGRAM_NAME,
   SERVICE_PROVIDER_STATEMENT,
-  SMS_INTERIM_AVAILABILITY,
+  SMS_AVAILABILITY,
   SUPPORT_EMAIL,
 } from "@/lib/site-config";
 
@@ -65,20 +65,19 @@ export default function PrivacyPage() {
           <li>To receive and play voicemails on the stream</li>
           <li>To number voicemails and track call streaks</li>
           <li>
-            Text confirmations are currently unavailable during this interim
-            release; when explicitly enabled in a future release, one
-            confirmation text may be sent per opted-in call
+            To send one confirmation text per call, only when you press 1 to
+            opt in.
           </li>
           <li>To keep records of text consent and comply with legal and carrier requirements</li>
           <li>To operate and troubleshoot the service</li>
         </ul>
+        <p>{SMS_AVAILABILITY}</p>
         <p>
           If you decline texts, we still store your phone number and call
           streak so the hotline works; we just do not text you.
         </p>
 
         <h2 style={{ marginTop: 30 }}>Data Sharing</h2>
-        <p>{SMS_INTERIM_AVAILABILITY}</p>
         <p>{SERVICE_PROVIDER_STATEMENT}</p>
 
         <h2 style={{ marginTop: 30 }}>Data Storage</h2>

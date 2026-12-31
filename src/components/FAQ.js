@@ -86,7 +86,7 @@ const faqItems = [
   {
     question: "Do I have to get a text?",
     answer:
-      "Text confirmations are not available during this interim release. Voicemail remains fully available, and no text is requested or sent. STOP/START handling remains preserved for existing consent records.",
+      "No. The hotline asks before the tone, and you only get a text if you press 1. You can leave a voicemail either way, and you can reply STOP to any text to end them.",
   },
   {
     question: "What if I make a mistake while recording?",
